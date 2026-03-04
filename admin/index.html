@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PurposeMatch · Admin</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="login-screen" class="login-wrap">
+    <div class="login-card">
+      <h1>💫 PurposeMatch Admin</h1>
+      <input id="login-user" placeholder="Username" autocomplete="username" />
+      <input id="login-pass" type="password" placeholder="Password" autocomplete="current-password" />
+      <button id="login-btn">Sign in</button>
+      <p id="login-error" class="error hidden"></p>
+    </div>
+  </div>
+
+  <div id="dashboard" class="hidden">
+    <aside class="sidebar">
+      <div class="logo">💫 Admin</div>
+      <nav>
+        <button data-page="overview" class="nav active">📊 Overview</button>
+        <button data-page="users" class="nav">👥 Users</button>
+        <button data-page="reports" class="nav">🚩 Reports</button>
+        <button data-page="appeals" class="nav">⚖️ Appeals</button>
+        <button data-page="categories" class="nav">🎯 Categories</button>
+        <button data-page="flags" class="nav">🎚️ Feature toggles</button>
+        <button data-page="settings" class="nav">⚙️ Settings</button>
+        <button data-page="templates" class="nav">✉️ Notifications</button>
+        <button data-page="plans" class="nav">💎 Premium</button>
+        <button data-page="audit" class="nav">📜 Audit log</button>
+      </nav>
+      <button id="logout" class="nav logout">🚪 Log out</button>
+    </aside>
+    <main id="content"></main>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="app.js"></script>
+</body>
+</html>

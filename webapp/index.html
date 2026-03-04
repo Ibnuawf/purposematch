@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <title>PurposeMatch</title>
+  <link rel="preconnect" href="https://telegram.org" crossorigin />
+  <!-- Both scripts are deferred: deferred scripts keep document order, so the
+       Telegram SDK is always defined before app.js runs, and neither blocks parsing. -->
+  <script defer src="https://telegram.org/js/telegram-web-app.js"></script>
+  <!-- Version query busts Telegram's aggressive webview asset cache. Bump it
+       whenever app.js changes shape. -->
+  <script defer src="app.js?v=2"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <div class="brand">💫 PurposeMatch</div>
+      <div id="premium-chip" class="chip hidden">💎 Premium</div>
+    </header>
+
+    <main id="view"></main>
+
+    <!-- Tabs start disabled so they cannot be tapped mid-boot even if app.js fails. -->
+    <nav class="tabbar">
+      <button data-tab="home" class="tab active" disabled>🏠<span>Home</span></button>
+      <button data-tab="profile" class="tab" disabled>👤<span>Profile</span></button>
+      <button data-tab="history" class="tab" disabled>🕘<span>History</span></button>
+      <button data-tab="premium" class="tab" disabled>💎<span>Premium</span></button>
+      <button data-tab="settings" class="tab" disabled>⚙️<span>More</span></button>
+    </nav>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+</body>
+</html>
