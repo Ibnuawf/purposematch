@@ -1,5 +1,9 @@
 # 💫 PurposeMatch
 
+![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue)
+![License: MIT](https://img.shields.io/badge/license-MIT-green)
+![CI](https://github.com/Ibnuawf/purposematch/actions/workflows/ci.yml/badge.svg)
+
 An anonymous, purpose-based human matching platform on Telegram. Not a random chat bot —
 PurposeMatch connects people who **want the same thing at the same moment**: a coding partner,
 English practice, a study buddy, startup brainstorming, interview practice and 25+ more categories.
@@ -73,6 +77,19 @@ pip install pytest pytest-asyncio aiosqlite
 pytest -q          # 38 tests: matching engine, moderation pipeline, referrals, auth
 ```
 
+## Tech highlights
+
+- **Explainable weighted matching** — `app/services/matching.py` is a pure-function scoring
+  engine that returns both a 0–100 score and human-readable reasons; weights are DB-backed and
+  admin-tunable, with a wait-time-decaying threshold and thin-pool fast path.
+- **Async Python stack** — aiogram 3 (bot), FastAPI (API), SQLAlchemy 2 async + asyncpg,
+  Redis for queues/buffers, all supervised background workers.
+- **Schema migrations** with Alembic; auto-seeded settings, categories and badges.
+- **Dockerized deployment** — multi-service `docker-compose.yml` (app, PostgreSQL, Redis, nginx
+  TLS termination), plus backup/restore scripts.
+- **Pytest suite** covering the matching engine, moderation pipeline, referrals, keyboards and
+  auth, with CI (ruff + pytest) on every push.
+
 ## Documentation
 
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — components, data flows, Redis keys, schema
@@ -98,3 +115,7 @@ migrations/     Alembic
 tests/          pytest suite
 nginx/ scripts/ docker-compose.yml Dockerfile
 ```
+
+## License
+
+MIT — see [LICENSE](LICENSE).
