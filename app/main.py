@@ -9,7 +9,6 @@ Run:  uvicorn app.main:app --host 0.0.0.0 --port 8080
 """
 
 import asyncio
-import contextlib
 import logging
 from contextlib import asynccontextmanager
 from pathlib import Path
@@ -28,11 +27,11 @@ from app.bot.loader import get_bot, get_dispatcher
 from app.config import get_settings
 from app.core import background, supervisor
 from app.core.cache import close_redis
-from app.services import conversation_backup, queue_backup
-from app.services.ai.client import close_ai_client
 from app.db.base import Base
 from app.db.session import db_session, dispose_engine, get_engine
 from app.logging_setup import setup_logging
+from app.services import conversation_backup, queue_backup
+from app.services.ai.client import close_ai_client
 from app.workers.matchmaker import run_matchmaker
 from app.workers.scheduler import run_scheduler
 

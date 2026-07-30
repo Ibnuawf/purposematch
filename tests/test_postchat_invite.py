@@ -15,7 +15,6 @@ from app.bot.handlers import chat as chat_handlers
 from app.bot.handlers import misc
 from app.core import runtime_settings
 from app.db.models import Conversation
-from app.services import chat as chat_service
 
 
 @pytest.fixture(autouse=True)

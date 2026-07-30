@@ -16,17 +16,14 @@ from app.core import rate_limit, runtime_settings
 from app.core.security import issue_token, verify_admin_login
 from app.db.models import (
     Appeal,
-    AppealStatus,
     AuditLog,
     Category,
-    Conversation,
     ConversationMessage,
     FeatureFlag,
     NotificationTemplate,
     PremiumPlan,
     Profile,
     Report,
-    ReportStatus,
     Sanction,
     User,
     UserStatus,

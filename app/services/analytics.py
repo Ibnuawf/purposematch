@@ -6,7 +6,6 @@ from sqlalchemy import case, func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.cache import cache_get_json, cache_set_json
-
 from app.db.models import (
     Block,
     Category,

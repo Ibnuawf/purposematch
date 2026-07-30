@@ -24,7 +24,6 @@ from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.db.base import Base, SoftDeleteMixin, TimestampMixin, utcnow
 
-
 # ── Enums (stored as strings for portability) ───────────────────────────────
 
 class UserStatus(StrEnum):

@@ -11,7 +11,6 @@ import pytest_asyncio
 from app.bot import keyboards
 from app.bot.handlers import chat as chat_handlers
 from app.db.models import Profile
-from app.services import chat as chat_service
 
 
 @pytest_asyncio.fixture

@@ -78,7 +78,7 @@ async def supervise(
         log.warning("restarting %s in %.0fs (restart #%s)", name, delay, state["restarts"])
         try:
             await asyncio.wait_for(stop_event.wait(), timeout=delay)
-        except (TimeoutError, asyncio.TimeoutError):
+        except TimeoutError:
             pass
         # Back off so a permanently broken dependency (bad token, dead Redis)
         # costs one attempt a minute instead of a hot loop against Telegram.

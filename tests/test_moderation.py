@@ -2,7 +2,7 @@
 
 from sqlalchemy import select
 
-from app.db.models import Report, Sanction, SanctionType, UserStatus
+from app.db.models import Sanction, SanctionType, UserStatus
 from app.services import moderation
 
 

@@ -73,7 +73,7 @@ async def test_the_ping_carries_a_button_back_into_that_category(
     db, world, redis_client, make_user, fake_bot
 ):
     await queue_up(make_user, "coding-partner", 2)
-    idle = await make_user(onboarded=True, last_active_at=datetime.now(UTC))
+    await make_user(onboarded=True, last_active_at=datetime.now(UTC))
 
     await scheduler._daily_reminders(fake_bot, db)
 

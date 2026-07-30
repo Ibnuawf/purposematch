@@ -15,7 +15,8 @@ from app.config import get_settings
 from app.core import rate_limit, runtime_settings
 from app.core.security import AuthError, issue_token, validate_init_data
 from app.db.models import Appeal, Category, Conversation, Favourite, Profile, Sanction
-from app.services import analytics, chat as chat_service, gamification, moderation
+from app.services import analytics, gamification, moderation
+from app.services import chat as chat_service
 from app.services import premium as premium_service
 from app.services import users as user_service
 from app.services.ai import suggestions

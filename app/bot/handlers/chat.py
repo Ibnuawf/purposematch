@@ -8,7 +8,6 @@ import asyncio
 import contextlib
 import logging
 import time
-from datetime import UTC, datetime
 from html import escape as html_escape
 
 from aiogram import F, Router
@@ -19,7 +18,7 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.bot import keyboards, links
-from app.core import rate_limit, runtime_settings
+from app.core import background, rate_limit, runtime_settings
 from app.core.cache import get_redis
 from app.db.models import (
     Category,
@@ -32,7 +31,6 @@ from app.db.models import (
     ReconnectStatus,
     User,
 )
-from app.core import background
 from app.db.session import db_session
 from app.services import chat as chat_service
 from app.services import gamification, moderation, notifications, pairing

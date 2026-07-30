@@ -484,7 +484,7 @@ async def _daily_channel_post(bot: Bot, session) -> None:
     waiting = sum((await queue_service.queue_sizes()).values())
 
     lines = [
-        f"🔥 <b>Today on PurposeMatch</b>",
+        "🔥 <b>Today on PurposeMatch</b>",
         f"💬 {conversations} anonymous conversation{'s' if conversations != 1 else ''}",
     ]
     if top_category:
